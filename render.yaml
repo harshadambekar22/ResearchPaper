@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: research-paper
+    runtime: static
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false

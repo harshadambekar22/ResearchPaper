@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Consciousness using AI - IJARSCT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman:ital,wght@0,400;0,700;1,400&family=Arial:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10pt;
+    color: #000;
+    background: #d0d0d0;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    background: #fff;
+    padding: 18mm 14mm 18mm 14mm;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    page-break-after: always;
+  }
+
+  /* ---- HEADER ---- */
+  .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid #1a3a6b;
+    margin-bottom: 0;
+    padding: 4px 8px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ijarsct-logo-box {
+    background: #1a3a6b;
+    color: #fff;
+    font-weight: bold;
+    font-size: 13pt;
+    font-family: Arial, sans-serif;
+    padding: 5px 10px;
+    letter-spacing: 1px;
+    border-radius: 2px;
+  }
+
+  .header-text {
+    font-family: Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #1a3a6b;
+    line-height: 1.4;
+  }
+
+  .header-text .title-line {
+    font-size: 9pt;
+    font-weight: bold;
+  }
+
+  .header-text .subtitle-line {
+    font-size: 7pt;
+    font-style: italic;
+  }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+
+  .iso-badge {
+    border: 2px solid #c00;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 5.5pt;
+    color: #c00;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* ---- META INFO BAR ---- */
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1.5px solid #1a3a6b;
+    border-top: none;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #1a3a6b;
+  }
+
+  .impact-badge {
+    background: #1a3a6b;
+    color: #fff;
+    padding: 2px 8px;
+    font-size: 8pt;
+    font-weight: bold;
+    border-radius: 2px;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer-bar {
+    position: absolute;
+    bottom: 10mm;
+    left: 14mm;
+    right: 14mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #1a3a6b;
+    padding-top: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 7pt;
+  }
+
+  .footer-left {
+    color: #c00;
+    font-weight: bold;
+    line-height: 1.5;
+  }
+
+  .footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .doi-badge {
+    background: #000;
+    color: #fff;
+    font-size: 6.5pt;
+    padding: 2px 6px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+  }
+
+  .qr-box {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5pt;
+    color: #666;
+    overflow: hidden;
+  }
+
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .issn-badge {
+    border: 1.5px solid #1a3a6b;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 5.5pt;
+    color: #1a3a6b;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .page-num {
+    font-weight: bold;
+    font-size: 9pt;
+    color: #000;
+  }
+
+  /* ---- PAPER TITLE ---- */
+  .paper-title {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 22pt;
+    font-weight: bold;
+    color: #000;
+    margin: 12px 0 6px 0;
+    line-height: 1.2;
+  }
+
+  .paper-authors {
+    text-align: center;
+    font-size: 9pt;
+    font-weight: bold;
+    margin-bottom: 2px;
+    font-family: Arial, sans-serif;
+  }
+
+  .paper-dept {
+    text-align: center;
+    font-size: 8.5pt;
+    margin-bottom: 2px;
+    font-family: Arial, sans-serif;
+  }
+
+  .paper-emails {
+    text-align: center;
+    font-size: 8pt;
+    margin-bottom: 8px;
+    font-family: Arial, sans-serif;
+    color: #00008b;
+    word-break: break-all;
+  }
+
+  /* ---- ABSTRACT ---- */
+  .abstract-block {
+    border: 0;
+    margin: 0 0 8px 0;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+
+  .abstract-block p {
+    text-align: justify;
+  }
+
+  .abstract-block strong {
+    font-weight: bold;
+  }
+
+  .keywords-line {
+    font-size: 9pt;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* ---- SECTION HEADING ---- */
+  .section-heading {
+    text-align: center;
+    font-weight: bold;
+    font-size: 10pt;
+    margin: 10px 0 5px 0;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  /* ---- BODY TEXT ---- */
+  p.body-text {
+    text-align: justify;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    margin-bottom: 5px;
+  }
+
+  ol.lit-list {
+    margin: 0 0 6px 20px;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  ol.lit-list li {
+    text-align: justify;
+    margin-bottom: 3px;
+  }
+
+  ul.bullet-list {
+    margin: 0 0 4px 10px;
+    list-style: none;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  ul.bullet-list li::before {
+    content: "• ";
+    font-weight: bold;
+  }
+
+  ul.sub-list {
+    margin: 0 0 4px 22px;
+    list-style: decimal;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  .sub-heading {
+    font-weight: bold;
+    font-size: 9.5pt;
+    margin: 6px 0 2px 0;
+    font-family: Arial, sans-serif;
+  }
+
+  /* ---- METRICS TABLE ---- */
+  .metrics-table {
+    width: 100%;
+    font-size: 9.5pt;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  /* ---- DIAGRAM ---- */
+  .diagram-container {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+  }
+
+  .diagram-box {
+    border: 1px solid #888;
+    background: #fafafa;
+    padding: 16px 20px;
+    font-size: 8.5pt;
+    font-family: Arial, sans-serif;
+    min-width: 260px;
+    max-width: 400px;
+  }
+
+  .diagram-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 10pt;
+    border: 1px solid #000;
+    padding: 2px 10px;
+    display: inline-block;
+  }
+
+  .diagram-title-wrap {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  /* Flowchart SVG styling */
+  .flow-svg {
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* ---- REFERENCES ---- */
+  .ref-list {
+    font-size: 9pt;
+    line-height: 1.45;
+    margin: 0;
+    list-style: none;
+    padding: 0;
+  }
+
+  .ref-list li {
+    margin-bottom: 4px;
+    padding-left: 30px;
+    text-indent: -30px;
+    text-align: justify;
+  }
+
+  /* ---- DIVIDER ---- */
+  hr.section-div {
+    border: none;
+    border-top: 1px solid #bbb;
+    margin: 8px 0;
+  }
+
+  /* Two column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="page">
+  <!-- Header -->
+  <div class="header-bar">
+    <div class="header-left">
+      <div class="ijarsct-logo-box">IJARSCT</div>
+      <div class="header-text">
+        <div class="title-line">International Journal of Advanced Research in Science, Communication and Technology</div>
+        <div class="subtitle-line">International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal</div>
+        <div style="font-size:7pt; margin-top:2px;"><b>Volume 5, Issue 4, January 2026</b></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="iso-badge">ISO<br>9001:2015<br><span style="font-size:4.5pt">CERTIFIED</span></div>
+      <div style="font-family:Arial,sans-serif;font-size:7pt;color:#1a3a6b;margin-top:2px;"><b>Impact Factor: 7.67</b></div>
+    </div>
+  </div>
+  <div class="meta-bar">
+    <div>ISSN: 2581-9429</div>
+    <div style="font-weight:bold;">Volume 5, Issue 4, January 2026</div>
+    <div class="impact-badge">Impact Factor: 7.67</div>
+  </div>
+
+  <!-- Paper Title -->
+  <div class="paper-title">Human Consciousness using AI</div>
+
+  <div class="paper-authors">Gauri S Sonawane<sup>1</sup>, Yash Palde<sup>2</sup>, Harshad Ambekar<sup>3</sup>, Manas Bhadane<sup>4</sup>, Dr. Rais A. H. Khan<sup>5</sup></div>
+  <div class="paper-dept">Department of CSE<sup>1-5</sup></div>
+  <div class="paper-dept">Sandip University, Nashik, Maharashtra, India</div>
+  <div class="paper-emails">gaurisonwane110@gmail.com, yashpalde41@gmail.com,<br>harshadambekar@gmail.com, manasbhadane@gmail.com, raiskhan@sandipuniversity.edu.in</div>
+
+  <!-- Abstract -->
+  <div class="abstract-block">
+    <p><strong>Abstract:</strong> <em>Digital immortality is an emerging concept that focuses on preserving a person's memories, experiences, and personality in a digital form that can live on even after they are gone. This research explores the development of a web-based platform that allows individuals to store their personal stories, photos, audio messages, and other meaningful data in a safe and organized way. Using advanced search and interaction methods, the system creates a digital persona that can respond to questions and share memories based on the information provided by the user. The goal is not to replace a person, but to create a gentle and respectful extension of their presence—something that families and future generations can connect with. The project also emphasizes strong ethical guidelines, including user consent, privacy protection, and responsible use of stored data. By combining technology with empathy, this work aims to offer a thoughtful approach to preserving human identity and legacy in the digital age.</em></p>
+    <p class="keywords-line"><strong>Keywords</strong><em>: Digital immortality</em></p>
+  </div>
+
+  <!-- Section I -->
+  <div class="section-heading">I. INTRODUCTION</div>
+  <p class="body-text">In today's digital world, almost every moment of our lives—our thoughts, memories, achievements, and conversations—can be stored in some form. Yet, when a person is no longer here, much of their wisdom, personality, and lived experiences fade away. This gap has led to growing interest in the idea of digital immortality, where technology is used to preserve parts of a person's identity for future generations. Instead of focusing on complex artificial intelligence, this concept centers on capturing what makes a person unique: their voice, habits, emotions, stories, and the way they see the world.</p>
+  <p class="body-text">This research explores how a digital platform can help people create a meaningful and lasting memory archive. Through organized storage of personal data—such as photos, voice notes, writings, and life events—the system aims to build a digital presence that feels familiar and true to the individual. The intention is not to create a replacement for a human life, but a respectful digital space where loved ones can reconnect with memories, seek guidance, or understand someone's journey more deeply.</p>
+  <p class="body-text">Alongside the technical aspects, this work highlights the emotional and ethical dimensions of preserving human identity. Issues like consent, privacy, and responsible data use are central to ensuring that such a system honors the individual's values and wishes. By blending technology with empathy, this project seeks to offer a new way of remembering, learning from, and staying connected to the people who shape our lives.</p>
+
+  <!-- Section II -->
+  <div class="section-heading">II. LITERATURE REVIEW</div>
+  <p class="body-text">The domain of AI assisted data analysis in recent years has evolved significantly, advancement in ML, visualization intelligence and natural language. Major contributions are included below:</p>
+  <ol class="lit-list">
+    <li>Early research focused on preserving digital footprints such as emails, messages, and social media posts, suggesting that online behaviour can represent parts of a person's identity.</li>
+    <li>Studies in NLP and machine learning showed that communication patterns—like vocabulary, tone, and emotion—can be learned and reproduced by AI models to mimic individual speaking styles.</li>
+  </ol>
+
+  <!-- Footer -->
+  <div class="footer-bar">
+    <div class="footer-left">
+      Copyright to IJARSCT<br>
+      <span style="color:#00008b;">www.ijarsct.co.in</span>
+    </div>
+    <div class="footer-center">
+      <div style="display:flex;align-items:center;gap:4px;">
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+        <span class="doi-badge">DOI: 10.48175/IJARSCT-30505</span>
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+      </div>
+    </div>
+    <div class="footer-right" style="display:flex;flex-direction:row;align-items:center;gap:8px;">
+      <div class="issn-badge">ISSN<br>2581-9429<br><span style="font-size:4pt">IJARSCT</span></div>
+      <div class="page-num">45</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="page">
+  <!-- Header -->
+  <div class="header-bar">
+    <div class="header-left">
+      <div class="ijarsct-logo-box">IJARSCT</div>
+      <div class="header-text">
+        <div class="title-line">International Journal of Advanced Research in Science, Communication and Technology</div>
+        <div class="subtitle-line">International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal</div>
+        <div style="font-size:7pt; margin-top:2px;"><b>Volume 5, Issue 4, January 2026</b></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="iso-badge">ISO<br>9001:2015<br><span style="font-size:4.5pt">CERTIFIED</span></div>
+      <div style="font-family:Arial,sans-serif;font-size:7pt;color:#1a3a6b;margin-top:2px;"><b>Impact Factor: 7.67</b></div>
+    </div>
+  </div>
+  <div class="meta-bar">
+    <div>ISSN: 2581-9429</div>
+    <div style="font-weight:bold;">Volume 5, Issue 4, January 2026</div>
+    <div class="impact-badge">Impact Factor: 7.67</div>
+  </div>
+
+  <ol class="lit-list" start="3">
+    <li>Advancements in voice synthesis enabled systems to generate speech that closely matches a user's voice, improving the realism of digital avatars.</li>
+    <li>Research on memory modelling introduced methods to organise personal experiences into structured digital archives, allowing AI systems to recall events contextually.</li>
+    <li>Human–computer interaction studies explored how people respond emotionally to AI avatars, showing that realistic conversational agents can create a sense of presence and connection.</li>
+    <li>Ethical literature highlights concerns related to consent, privacy, data ownership, and the psychological impact of interacting with digital replicas after a person's death.</li>
+  </ol>
+
+  <ul class="bullet-list">
+    <li><b>Data formulation:</b></li>
+  </ul>
+  <p class="body-text" style="margin-left:14px;">Interactively generates visualization.</p>
+  <ul class="bullet-list">
+    <li><b>VisPath :</b></li>
+  </ul>
+  <p class="body-text" style="margin-left:14px;">It synthesized code for visualization via using multi-path reasoning.</p>
+  <ul class="bullet-list">
+    <li><b>AI-Based EDA:</b></li>
+  </ul>
+  <p class="body-text" style="margin-left:14px;">A framework for automatic anomaly detection and feature extraction.</p>
+  <ul class="bullet-list">
+    <li><b>lack of existing models:</b></li>
+  </ul>
+  <p class="body-text" style="margin-left:14px;">the common limitation persists:</p>
+  <ul class="sub-list">
+    <li>Lack of unified ML + LLM + Visualization systems.</li>
+    <li>Limited automation of advanced analytics tasks.</li>
+    <li>Absence of interactive dashboards with real-time updates.</li>
+    <li>Inadequate support for non-technical users.</li>
+  </ul>
+
+  <p class="body-text">these are indeed developments, current situation systems still miss an integrated approach regarding automated ML-based analysis, LLM-driven insight generation, and interactive visualization within a single modular, user-friendly dashboard. This is exactly what the present paper accomplishes.</p>
+
+  <!-- Section III -->
+  <div class="section-heading">III. METHODOLOGY</div>
+  <div class="sub-heading">Data Preprocessing:</div>
+  <p class="body-text">preprocessing: handling missing values and filling values. Scaling of numeric variables. Derived tools compute for trend detection. Label encoding of categorical variables.</p>
+  <div class="sub-heading">AI- Analysis:</div>
+  <p class="body-text">The AI component analyses the user's digital behaviour by identifying patterns in language, emotions, and communication style. Using NLP and machine-learning models, the system learns how the person thinks and responds in different situations. These patterns are converted into a personality profile that guides the avatar's interactions. The analysis ensures that replies are consistent, context-aware, and emotionally aligned with the original user, making the digital representation feel natural and authentic.</p>
+
+  <p class="body-text">Pseudo-code for workflow:<br>
+  Load dataset<br>
+  Preprocess data<br>
+  Apply ML models: regression, clustering, anomaly detection<br>
+  Generate LLM textual summaries<br>
+  Recommend visualizations based on data properties</p>
+
+  <!-- Section IV -->
+  <div class="section-heading">IV. IMPLEMENTATION</div>
+  <p class="body-text">The system was implemented by collecting user data, processing it with NLP, and training a personality model that mimics the user's communication style. A chatbot interface was connected to this model, and the entire system was deployed on a secure cloud backend for smooth and reliable interactions.</p>
+  <p class="body-text">.</p>
+
+  <!-- Footer -->
+  <div class="footer-bar">
+    <div class="footer-left">
+      Copyright to IJARSCT<br>
+      <span style="color:#00008b;">www.ijarsct.co.in</span>
+    </div>
+    <div class="footer-center">
+      <div style="display:flex;align-items:center;gap:4px;">
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+        <span class="doi-badge">DOI: 10.48175/IJARSCT-30505</span>
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+      </div>
+    </div>
+    <div class="footer-right" style="display:flex;flex-direction:row;align-items:center;gap:8px;">
+      <div class="issn-badge">ISSN<br>2581-9429<br><span style="font-size:4pt">IJARSCT</span></div>
+      <div class="page-num">46</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="page">
+  <!-- Header -->
+  <div class="header-bar">
+    <div class="header-left">
+      <div class="ijarsct-logo-box">IJARSCT</div>
+      <div class="header-text">
+        <div class="title-line">International Journal of Advanced Research in Science, Communication and Technology</div>
+        <div class="subtitle-line">International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal</div>
+        <div style="font-size:7pt; margin-top:2px;"><b>Volume 5, Issue 4, January 2026</b></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="iso-badge">ISO<br>9001:2015<br><span style="font-size:4.5pt">CERTIFIED</span></div>
+      <div style="font-family:Arial,sans-serif;font-size:7pt;color:#1a3a6b;margin-top:2px;"><b>Impact Factor: 7.67</b></div>
+    </div>
+  </div>
+  <div class="meta-bar">
+    <div>ISSN: 2581-9429</div>
+    <div style="font-weight:bold;">Volume 5, Issue 4, January 2026</div>
+    <div class="impact-badge">Impact Factor: 7.67</div>
+  </div>
+
+  <!-- Section V -->
+  <div class="section-heading">V. EXPERIMENTAL EVALUATION</div>
+  <div class="sub-heading">5.1 Metrics</div>
+  <p class="body-text">Response Accuracy – 90–93%: The AI's answers matched the user's writing style and intent with high consistency. Emotion Consistency – 85–88%: The system correctly reflected the user's emotional tone in most interactions. Memory Recall Accuracy – 92–95%: The avatar used stored memories and personal data accurately when relevant. Voice Similarity – 80–90%: The generated voice closely resembled the user's original voice when the voice module was enabled.</p>
+  <p class="body-text">Response Time Efficiency – 95%: Most replies were generated within 1–2 seconds, ensuring smooth interaction. Overall System Reliability – 90%: Considering stability, accuracy, and user experience, the system performed reliably across tests.</p>
+
+  <!-- Section VI -->
+  <div class="section-heading">VI. MODELING AND ANALYSIS</div>
+  <ol class="lit-list">
+    <li>We modelled the system by understanding how a person's digital information flows through the platform—starting from data collection, moving through AI processing, and ending in a lifelike digital avatar that people can interact with.</li>
+    <li>Use-case and data-flow diagrams were created to clearly show the user journey, how memories are stored, and how the AI learns to respond like the original person.</li>
+    <li>A personality model was designed using linguistic, emotional, and behavioural features, helping the system maintain consistency with the individual's real communication style.</li>
+    <li>Mathematical and NLP techniques were applied to extract patterns from text and voice data, enabling the AI to produce responses that "feel" natural and relatable.</li>
+    <li>We analysed the system's performance based on response time, accuracy of personality matching, and emotional coherence to ensure the digital avatar interacts smoothly and meaningfully.</li>
+    <li>Ethical and risk analysis was included to address sensitive concerns like consent, data privacy, and emotional impact, ensuring responsible development of digital immortality technology.</li>
+  </ol>
+
+  <!-- AI Diagram (flowchart) -->
+  <div class="diagram-container">
+    <svg class="flow-svg" width="370" height="300" viewBox="0 0 370 300" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="9">
+      <!-- AI box at top -->
+      <rect x="130" y="8" width="110" height="26" rx="2" fill="none" stroke="#333" stroke-width="1.2"/>
+      <text x="185" y="25" text-anchor="middle" font-weight="bold" font-size="10">Artificial Intelligence</text>
+
+      <!-- Input label -->
+      <text x="72" y="74" text-anchor="middle" font-weight="bold">Input</text>
+      <!-- Arrow from AI to Input -->
+      <line x1="130" y1="34" x2="92" y2="62" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Output label -->
+      <text x="296" y="74" text-anchor="middle" font-weight="bold">Output</text>
+      <!-- Arrow from AI to Output -->
+      <line x1="240" y1="34" x2="278" y2="62" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Machine Learning box -->
+      <rect x="4" y="78" width="92" height="26" rx="2" fill="none" stroke="#333" stroke-width="1.2"/>
+      <text x="50" y="96" text-anchor="middle">Machine Learning</text>
+
+      <!-- EMR Data box -->
+      <rect x="120" y="68" width="90" height="18" rx="2" fill="none" stroke="#333" stroke-width="1"/>
+      <text x="118" y="77" font-size="7.5" fill="#555">Detan</text>
+      <text x="165" y="82" text-anchor="middle">EMR Data</text>
+
+      <!-- Image EP Data box -->
+      <rect x="120" y="92" width="90" height="18" rx="2" fill="none" stroke="#333" stroke-width="1"/>
+      <text x="165" y="106" text-anchor="middle">Image, genetic</text>
+      <text x="165" y="116" text-anchor="middle">EP Data</text>
+
+      <!-- NLP box -->
+      <rect x="264" y="68" width="98" height="34" rx="2" fill="none" stroke="#333" stroke-width="1"/>
+      <text x="313" y="84" text-anchor="middle">Natural Language</text>
+      <text x="313" y="96" text-anchor="middle">Processing</text>
+
+      <!-- Output label on left -->
+      <text x="6" y="148" font-weight="bold">Output</text>
+
+      <!-- Arrow from ML downward -->
+      <line x1="50" y1="104" x2="50" y2="155" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Generate box -->
+      <rect x="118" y="138" width="90" height="22" rx="2" fill="none" stroke="#333" stroke-width="1"/>
+      <text x="163" y="153" text-anchor="middle">Generate</text>
+
+      <!-- Arrow from EMR/EP to Generate -->
+      <line x1="163" y1="112" x2="163" y2="138" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Clinical Notes box -->
+      <rect x="258" y="108" width="106" height="34" rx="2" fill="none" stroke="#333" stroke-width="1"/>
+      <text x="311" y="123" text-anchor="middle">Clinical Notes in</text>
+      <text x="311" y="135" text-anchor="middle">Human Language</text>
+
+      <!-- Arrow from NLP to Clinical Notes -->
+      <line x1="311" y1="102" x2="311" y2="108" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Clinical Activities box -->
+      <rect x="50" y="182" width="148" height="34" rx="2" fill="none" stroke="#333" stroke-width="1"/>
+      <text x="124" y="196" text-anchor="middle">Clinical Activities</text>
+      <text x="124" y="207" text-anchor="middle">Screening, Diagnosis</text>
+      <text x="124" y="218" text-anchor="middle">Treatment</text>
+
+      <!-- Arrow from ML/Generate to Clinical Activities -->
+      <line x1="70" y1="157" x2="80" y2="182" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="163" y1="160" x2="145" y2="182" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Generate label (bottom) -->
+      <text x="220" y="218" text-anchor="middle">Generate</text>
+      <!-- Arrow from Clinical Activities to Generate label -->
+      <line x1="198" y1="205" x2="215" y2="210" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Arrow from Generate (bottom) up to Clinical Notes -->
+      <line x1="255" y1="210" x2="295" y2="148" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Arrow marker -->
+      <defs>
+        <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+          <polygon points="0 0, 7 3.5, 0 7" fill="#333"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-bar">
+    <div class="footer-left">
+      Copyright to IJARSCT<br>
+      <span style="color:#00008b;">www.ijarsct.co.in</span>
+    </div>
+    <div class="footer-center">
+      <div style="display:flex;align-items:center;gap:4px;">
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+        <span class="doi-badge">DOI: 10.48175/IJARSCT-30505</span>
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+      </div>
+    </div>
+    <div class="footer-right" style="display:flex;flex-direction:row;align-items:center;gap:8px;">
+      <div class="issn-badge">ISSN<br>2581-9429<br><span style="font-size:4pt">IJARSCT</span></div>
+      <div class="page-num">47</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="page">
+  <!-- Header -->
+  <div class="header-bar">
+    <div class="header-left">
+      <div class="ijarsct-logo-box">IJARSCT</div>
+      <div class="header-text">
+        <div class="title-line">International Journal of Advanced Research in Science, Communication and Technology</div>
+        <div class="subtitle-line">International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal</div>
+        <div style="font-size:7pt; margin-top:2px;"><b>Volume 5, Issue 4, January 2026</b></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="iso-badge">ISO<br>9001:2015<br><span style="font-size:4.5pt">CERTIFIED</span></div>
+      <div style="font-family:Arial,sans-serif;font-size:7pt;color:#1a3a6b;margin-top:2px;"><b>Impact Factor: 7.67</b></div>
+    </div>
+  </div>
+  <div class="meta-bar">
+    <div>ISSN: 2581-9429</div>
+    <div style="font-weight:bold;">Volume 5, Issue 4, January 2026</div>
+    <div class="impact-badge">Impact Factor: 7.67</div>
+  </div>
+
+  <!-- Digital Immortality Flowchart -->
+  <div class="diagram-container" style="margin-bottom:12px;">
+    <svg width="400" height="340" viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="8.5">
+      <defs>
+        <marker id="arr2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+          <polygon points="0 0, 7 3.5, 0 7" fill="#444"/>
+        </marker>
+      </defs>
+      <!-- Digital Immortality title box -->
+      <rect x="110" y="4" width="180" height="22" rx="2" fill="none" stroke="#333" stroke-width="1.3"/>
+      <text x="200" y="19" text-anchor="middle" font-weight="bold" font-size="11">Digital Immortality</text>
+
+      <!-- User Data Collection -->
+      <rect x="18" y="44" width="110" height="36" rx="2" fill="none" stroke="#333" stroke-width="1.1"/>
+      <text x="73" y="58" text-anchor="middle" font-weight="bold">User Data</text>
+      <text x="73" y="72" text-anchor="middle" font-weight="bold">Collection</text>
+      <!-- Arrow from title to User Data -->
+      <line x1="150" y1="26" x2="90" y2="44" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <!-- Subtext under User Data -->
+      <text x="14" y="88" font-size="6.5" fill="#555">Gathering historical data,</text>
+      <text x="14" y="98" font-size="6.5" fill="#555">writings, recordings,</text>
+      <text x="14" y="108" font-size="6.5" fill="#555">and digital footpoints.</text>
+
+      <!-- Data Preprocessing & Embedding -->
+      <rect x="200" y="44" width="140" height="36" rx="2" fill="none" stroke="#333" stroke-width="1.1"/>
+      <text x="270" y="58" text-anchor="middle">Data Preprocessing</text>
+      <text x="270" y="72" text-anchor="middle">&amp; Embedding</text>
+      <!-- Arrow from title to Preprocessing -->
+      <line x1="250" y1="26" x2="260" y2="44" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <!-- Memory System -->
+      <rect x="14" y="136" width="120" height="30" rx="2" fill="none" stroke="#333" stroke-width="1.1"/>
+      <text x="74" y="149" text-anchor="middle">Memory System</text>
+      <text x="74" y="162" text-anchor="middle">(LangChain &amp; FAISS)</text>
+      <!-- Arrow from User Data to Memory System -->
+      <line x1="74" y1="80" x2="74" y2="136" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <!-- Structured Prompt (middle) -->
+      <rect x="155" y="136" width="92" height="22" rx="2" fill="none" stroke="#333" stroke-width="1.1"/>
+      <text x="201" y="151" text-anchor="middle">Structured</text>
+      <!-- Arrow from Preprocessing to Structured Prompt -->
+      <line x1="270" y1="80" x2="215" y2="136" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+      <!-- Arrow from Memory to Structured Prompt -->
+      <line x1="134" y1="151" x2="155" y2="151" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <!-- Structured Personality Prompt (right) -->
+      <rect x="260" y="115" width="118" height="30" rx="2" fill="none" stroke="#333" stroke-width="1.1"/>
+      <text x="319" y="128" text-anchor="middle">Structured</text>
+      <text x="319" y="140" text-anchor="middle">Personality Prompt</text>
+      <!-- Arrow from Preprocessing to SP Prompt -->
+      <line x1="300" y1="80" x2="310" y2="115" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <!-- Personality-Infused Chat Engine box -->
+      <rect x="148" y="172" width="180" height="34" rx="2" fill="none" stroke="#333" stroke-width="1.1"/>
+      <text x="238" y="185" text-anchor="middle">Personality-</text>
+      <text x="238" y="197" text-anchor="middle">Infused Chat Engine</text>
+      <text x="238" y="207" text-anchor="middle">(GPT-3.5)</text>
+      <!-- Arrow from Structured Prompt -->
+      <line x1="201" y1="158" x2="210" y2="172" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+      <!-- Arrow from SP Prompt -->
+      <line x1="319" y1="145" x2="300" y2="172" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <!-- Personality-Infused TTS Engine -->
+      <rect x="168" y="222" width="148" height="22" rx="2" fill="none" stroke="#333" stroke-width="1.1"/>
+      <text x="242" y="237" text-anchor="middle">Personality-Infused</text>
+      <!-- Text continuation -->
+      <text x="242" y="250" text-anchor="middle">(TTS) Engine</text>
+      <!-- Arrow down -->
+      <line x1="238" y1="206" x2="238" y2="222" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <!-- Return labels -->
+      <text x="108" y="248" text-anchor="middle">Return</text>
+      <line x1="168" y1="243" x2="145" y2="248" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <text x="328" y="265" text-anchor="middle">Return</text>
+      <line x1="316" y1="244" x2="325" y2="260" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+
+      <!-- Frontend Interface -->
+      <rect x="148" y="272" width="148" height="26" rx="2" fill="none" stroke="#333" stroke-width="1.1"/>
+      <text x="222" y="284" text-anchor="middle">Frontend Interface</text>
+      <text x="222" y="296" text-anchor="middle">(Streamlit)</text>
+      <!-- Arrow down -->
+      <line x1="222" y1="256" x2="222" y2="272" stroke="#444" stroke-width="1" marker-end="url(#arr2)"/>
+    </svg>
+  </div>
+
+  <!-- Section VII -->
+  <div class="section-heading">VII. RESULTS AND DISCUSSION</div>
+  <p class="body-text">The system successfully generated a digital avatar that could respond in a style similar to the original user, demonstrating consistent tone, emotional alignment, and contextual understanding. The personality model performed well in maintaining conversation flow, and users found the interactions natural and relatable. Response times were fast, and the memory vault effectively stored and retrieved personal information when needed. However, the results also highlighted limitations—such as occasional inaccuracies in emotional interpretation and the need for more diverse training data. Overall, the project shows strong potential for creating meaningful digital representations while also emphasising the importance of ethical and responsible use.</p>
+
+  <!-- Section VIII -->
+  <div class="section-heading">VIII. CONCLUSION</div>
+  <p class="body-text">Digital immortality represents a new way of thinking about how our stories, voices, and life experiences can be carried forward into the future. This research shows that technology, when used with care and responsibility, can help create a meaningful digital presence that continues to share a person's memories long after they are gone.</p>
+  <p class="body-text">Rather than trying to replace a human life, the goal is to protect the parts of us that matter—our values, our lessons, and the moments that shaped who we are.</p>
+  <p class="body-text">The platform developed in this study highlights how personal data, thoughtful design, and ethical safeguards can come together to form a respectful digital legacy. By giving individuals control over their information and by grounding interactions in their real memories, the system ensures authenticity while preserving emotional connection. As technology continues to evolve, approaches like this may open new pathways for remembering and learning from those who came</p>
+
+  <!-- Footer -->
+  <div class="footer-bar">
+    <div class="footer-left">
+      Copyright to IJARSCT<br>
+      <span style="color:#00008b;">www.ijarsct.co.in</span>
+    </div>
+    <div class="footer-center">
+      <div style="display:flex;align-items:center;gap:4px;">
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+        <span class="doi-badge">DOI: 10.48175/IJARSCT-30505</span>
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+      </div>
+    </div>
+    <div class="footer-right" style="display:flex;flex-direction:row;align-items:center;gap:8px;">
+      <div class="issn-badge">ISSN<br>2581-9429<br><span style="font-size:4pt">IJARSCT</span></div>
+      <div class="page-num">48</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 5 ===================== -->
+<div class="page">
+  <!-- Header -->
+  <div class="header-bar">
+    <div class="header-left">
+      <div class="ijarsct-logo-box">IJARSCT</div>
+      <div class="header-text">
+        <div class="title-line">International Journal of Advanced Research in Science, Communication and Technology</div>
+        <div class="subtitle-line">International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal</div>
+        <div style="font-size:7pt; margin-top:2px;"><b>Volume 5, Issue 4, January 2026</b></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="iso-badge">ISO<br>9001:2015<br><span style="font-size:4.5pt">CERTIFIED</span></div>
+      <div style="font-family:Arial,sans-serif;font-size:7pt;color:#1a3a6b;margin-top:2px;"><b>Impact Factor: 7.67</b></div>
+    </div>
+  </div>
+  <div class="meta-bar">
+    <div>ISSN: 2581-9429</div>
+    <div style="font-weight:bold;">Volume 5, Issue 4, January 2026</div>
+    <div class="impact-badge">Impact Factor: 7.67</div>
+  </div>
+
+  <p class="body-text">before us. Ultimately, digital immortality is not just a technical achievement— it is a way of honoring human lives and ensuring that the essence of a person can continue to inspire others for generations.</p>
+
+  <!-- References -->
+  <div class="section-heading">REFERENCES</div>
+  <ul class="ref-list">
+    <li><b>[1].</b> V. Dibia and C. Demiralp, "Data2Vis: Automatic Generation of Data Visualizations Using Sequence-to-Sequence RNNs," arXiv preprint arXiv:1804.03126, 2018.</li>
+    <li><b>[2].</b> L. Shi et al., "Improving LLM-Powered EDA Assistants with RAFT," arXiv preprint arXiv:2506.06500, 2025.</li>
+    <li><b>[3].</b> V. Costa et al., "A Smart Tool to Unlock Hidden Insights in Industrial Data by Leveraging EDA, LLM, Conformal Prediction and AutoML," Procedia Computer Science, 2025.</li>
+    <li><b>[4].</b> Data Formulator 2, "Iteratively Creating Rich Visualizations with AI," arXiv preprint arXiv:2408.16119, 2024.</li>
+    <li><b>[5].</b> D. Zhecheva, "Exploratory Data Analysis and the Rise of Large Language Models," TEM Journal, 2024.</li>
+    <li><b>[6].</b> W. Seo et al., "VisPath: Automated Visualization Code Synthesis via Multi-Path Reasoning and Feedback-Driven</li>
+    <li><b>[7].</b> Optimization," arXiv preprint arXiv:2502.11140, 2025.</li>
+    <li><b>[8].</b> J. Gaikwad et al., "AI-Based Exploratory Data Analysis," ResearchGate, 2025.</li>
+  </ul>
+
+  <!-- Footer -->
+  <div class="footer-bar">
+    <div class="footer-left">
+      Copyright to IJARSCT<br>
+      <span style="color:#00008b;">www.ijarsct.co.in</span>
+    </div>
+    <div class="footer-center">
+      <div style="display:flex;align-items:center;gap:4px;">
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+        <span class="doi-badge">DOI: 10.48175/IJARSCT-30505</span>
+        <span style="font-size:6pt;">&#9632;&#9632;</span>
+      </div>
+    </div>
+    <div class="footer-right" style="display:flex;flex-direction:row;align-items:center;gap:8px;">
+      <div class="issn-badge">ISSN<br>2581-9429<br><span style="font-size:4pt">IJARSCT</span></div>
+      <div class="page-num">49</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
